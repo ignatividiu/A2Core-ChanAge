@@ -68,7 +68,7 @@ export function AccountApp() {
   return (
     <div className="account-page">
       <header className="account-top">
-        <a className="account-home-link" href="/">ChanAge · Aion 2</a>
+        <a className="account-home-link" href="/">A2Core · Aion 2</a>
       </header>
       <main className="card account-card">
         <div className="card-body stack">

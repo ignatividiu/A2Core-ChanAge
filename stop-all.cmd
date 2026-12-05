@@ -2,6 +2,10 @@
 setlocal EnableExtensions
 chcp 65001 >nul
 
+rem Prepend .NET 10 SDK (user profile) so dotnet/python find the SDK
+set "DOTNET_ROOT=C:\Users\Admin\AppData\Local\Microsoft\dotnet"
+set "PATH=%DOTNET_ROOT%;%PATH%"
+
 set "ROOT=%~dp0"
 if "%ROOT:~-1%"=="\" set "ROOT=%ROOT:~0,-1%"
 cd /d "%ROOT%" || exit /b 1

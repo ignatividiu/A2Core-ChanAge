@@ -1,4 +1,2 @@
 User-agent: *
-Disallow: /preview/
-Disallow: /api/
-Sitemap: https://aion2.chanage.online/sitemap.xml
+Disallow: /

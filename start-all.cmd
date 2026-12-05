@@ -2,6 +2,10 @@
 setlocal EnableExtensions EnableDelayedExpansion
 chcp 65001 >nul
 
+rem Prepend .NET 10 SDK (user profile) so dotnet/python find the SDK, not the 8.0 runtime in Program Files
+set "DOTNET_ROOT=C:\Users\Admin\AppData\Local\Microsoft\dotnet"
+set "PATH=%DOTNET_ROOT%;%PATH%"
+
 rem A2Core: one double-click to start PostgreSQL, server hosts, and the launcher.
 rem Usage: start-all.cmd [nobuild] [nolauncher] [skipncguard]
 

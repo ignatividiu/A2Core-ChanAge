@@ -22,7 +22,6 @@ import { BrandLogo } from './BrandLogo';
 
 const ART = '/landing/art/';
 const CLASS_DIR = '/landing/classes/';
-const DISCORD = 'https://discord.gg/ySPY5xcKXQ';
 const PLAY_HREF = '/account?register=1';
 const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII'];
 
@@ -75,7 +74,7 @@ export function LandingApp() {
 
   const t = useMemo(() => messages(lang), [lang]);
   const nav = useMemo(() => navItems(t), [t]);
-  const classCards = classes[lang];
+  const classCards = classes;
   const { activeIndex, goTo, scrollerRef, snapMode, trackStyle, animating } =
     useSectionPager(SECTION_IDS, { disabled: menuOpen });
   const status = useServerStatus();
@@ -181,7 +180,6 @@ export function LandingApp() {
           </a>
           <div className="landing-header-actions">
             <a className="landing-header-account" href="/account">{t.ctaAccount}</a>
-            <LangToggle />
           </div>
         </header>
 
@@ -220,7 +218,6 @@ export function LandingApp() {
             })}
           </nav>
           <div className="landing-sidebar-foot">
-            <LangToggle wide />
             <a className="landing-btn landing-btn--ghost" href="/account">{t.ctaAccount}</a>
           </div>
         </aside>
@@ -256,7 +253,6 @@ export function LandingApp() {
         {!snapMode && (
           <div className={`landing-mobile-bar${mobileBarHidden ? ' is-hidden' : ''}`} aria-hidden={mobileBarHidden}>
             <a className="landing-btn landing-btn--primary" href={PLAY_HREF}>{t.ctaPlay}</a>
-            <a className="landing-btn landing-btn--ghost" href={DISCORD} target="_blank" rel="noopener noreferrer">Discord</a>
           </div>
         )}
 
@@ -267,12 +263,7 @@ export function LandingApp() {
               <h1 id="hero-heading" tabIndex={-1}>{t.heroTitle}</h1>
               <HeroStatus status={status} />
               <p className="landing-hero-lead">{t.heroLead}</p>
-              {/* Phones get Play/Discord from the bottom bar; desktop gets the Play dock. */}
-              {snapMode && (
-                <div className="landing-actions">
-                  <a className="landing-btn landing-btn--ghost" href={DISCORD} target="_blank" rel="noopener noreferrer">{t.ctaDiscord}</a>
-                </div>
-              )}
+              {/* Phones get Play from the bottom bar; desktop gets the Play dock. */}
             </div>
           </Slide>
 
@@ -395,13 +386,11 @@ export function LandingApp() {
             </ol>
             <div className="landing-actions landing-actions--center">
               <a className="landing-btn landing-btn--primary landing-btn--lg" href={PLAY_HREF}>{t.ctaPlay}</a>
-              <a className="landing-btn landing-btn--ghost landing-btn--lg" href={DISCORD} target="_blank" rel="noopener noreferrer">{t.ctaDiscord}</a>
             </div>
             <StatusList status={status} />
             <footer className="landing-footer">
               <nav className="landing-footer-links" aria-label={t.brand}>
                 <a href="/account">{t.footerAccount}</a>
-                <a href={DISCORD} target="_blank" rel="noopener noreferrer">Discord</a>
               </nav>
               <p>{t.footerDisclaimer}</p>
             </footer>
@@ -583,20 +572,7 @@ function ArtLayer({ name, className = 'landing-art' }: { name: string; className
   return <div className={className} style={artVars(name)} />;
 }
 
-function LangToggle({ wide }: { wide?: boolean }) {
-  const { lang, setLang, t } = useLang();
-  return (
-    <div className={`landing-lang${wide ? ' landing-lang--wide' : ''}`} role="group" aria-label={t.langAria}>
-      {(['en', 'ru'] as const).map(l => (
-        <button key={l} type="button" className={lang === l ? 'is-active' : undefined} aria-pressed={lang === l} onClick={() => setLang(l)}>
-          {l.toUpperCase()}
-        </button>
-      ))}
-    </div>
-  );
-}
-
-/** Gold "»»»" chevrons (the chanage.online play-button motif). */
+/** Gold "»»»" chevrons (play-button motif). */
 function Chevrons({ flip }: { flip?: boolean }) {
   return (
     <svg className={`landing-chevrons${flip ? ' is-flipped' : ''}`} viewBox="0 0 66 24" aria-hidden="true">
