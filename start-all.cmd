@@ -2,12 +2,30 @@
 setlocal EnableExtensions EnableDelayedExpansion
 chcp 65001 >nul
 
-rem Prepend .NET 10 SDK (user profile) so dotnet/python find the SDK, not the 8.0 runtime in Program Files
-set "DOTNET_ROOT=C:\Users\Admin\AppData\Local\Microsoft\dotnet"
-set "PATH=%DOTNET_ROOT%;%PATH%"
+rem Prepend .NET 10 SDK (current user profile) so dotnet/python find the SDK, not the 8.0 runtime in Program Files
+if not defined DOTNET_ROOT (
+  set "DOTNET_ROOT=%USERPROFILE%\AppData\Local\Microsoft\dotnet"
+)
+if exist "%DOTNET_ROOT%" set "PATH=%DOTNET_ROOT%;%PATH%"
 
 rem A2Core: one double-click to start PostgreSQL, server hosts, and the launcher.
 rem Usage: start-all.cmd [nobuild] [nolauncher] [skipncguard]
+
+rem Prerequisite checks
+where python >nul 2>&1
+if errorlevel 1 (
+  echo [ERROR] Python 3.11+ not found on PATH.
+  echo   Install Python 3.11+ from https://www.python.org/downloads/windows/
+  echo   Enable "Add Python to PATH" during install, then open a new terminal.
+  exit /b 1
+)
+where dotnet >nul 2>&1
+if errorlevel 1 (
+  echo [ERROR] .NET 10 SDK not found on PATH.
+  echo   Install .NET 10 SDK from https://dotnet.microsoft.com/download/dotnet/10.0
+  echo   Open a new terminal after installing, then run start-all.cmd again.
+  exit /b 1
+)
 
 set "ROOT=%~dp0"
 if "%ROOT:~-1%"=="\" set "ROOT=%ROOT:~0,-1%"
@@ -67,11 +85,11 @@ rem 1) Account site + API (8780)
 start "A2Core Account 8780" /d "%ROOT%" cmd /k "chcp 65001>nul && echo [A2Core] Account + API http://127.0.0.1:8780 && python tools\run_account_server.py"
 
 rem 2) Login + Game + Platform bootstrap + Chat (3700, 13328, 8087, 8091) - one Aion.Host process
-start "A2Core Login Game Platform Chat" cmd /k call "%RUNTIME%\start-native.cmd"
+start "A2Core Login Game Platform Chat" cmd /k "%RUNTIME%\start-native.cmd"
 
 rem 3) NCGuard TLS sink (443), optional — launcher redirects NC hostnames here
 if "%SKIPNCGUARD%"=="0" if exist "%RUNTIME%\start-ncguard.cmd" (
-  start "A2Core NCGuard 443" cmd /k call "%RUNTIME%\start-ncguard.cmd"
+  start "A2Core NCGuard 443" cmd /k "%RUNTIME%\start-ncguard.cmd"
 ) else if "%SKIPNCGUARD%"=="0" (
   echo [WARNING] NCGuard fixture not found; the launcher may not reach the game without skipncguard and your own fixture.
 )
